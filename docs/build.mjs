@@ -32,12 +32,13 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { homedir } from "node:os";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
 const CONTENT = join(ROOT, "content");
 const THEME = join(ROOT, "theme");
-const UI = process.env.MIND_PALACE_UI || join(ROOT, "../../../packages/design-system");
+const UI = process.env.MIND_PALACE_UI || join(homedir(), "Mind Palace/packages/design-system");
 const OUT = join(ROOT, "site");
 const NAV_PATH = join(ROOT, "nav.json");
 const RELATED_PATH = join(ROOT, "related.json");
